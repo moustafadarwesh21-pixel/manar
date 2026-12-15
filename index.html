@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Manar 🎂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;color:#9b3a64;text-align:center;min-height:100vh;background:linear-gradient(160deg,#ffe3ef,#fdeaf7 45%,#e3ecff);overflow-x:hidden}
+.fl{position:fixed;bottom:-40px;font-size:22px;opacity:.7;animation:rise 9s linear infinite;z-index:0;pointer-events:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+.screen{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:40px 18px 70px}
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border-radius:30px;padding:26px 20px;box-shadow:0 10px 30px rgba(220,100,150,.18);margin-bottom:16px}
+.hide{display:none!important}
+.big{font-size:44px;margin:0}
+h1{font-size:40px;margin:14px 0 18px;font-weight:900}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+.btns{display:flex;gap:14px;justify-content:center;align-items:center;position:relative;min-height:70px}
+button{font-family:inherit;border:0;border-radius:30px;padding:12px 30px;font-size:18px;font-weight:700;cursor:pointer;transition:transform .25s}
+#yes{background:#f06a98;color:#fff;box-shadow:0 8px 18px rgba(240,106,152,.4)}
+#no{background:#fff;color:#9b3a64}
+.bub{position:absolute;top:-46px;background:#fff;border-radius:16px;padding:6px 14px;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.1);white-space:nowrap}
+.msg{font-size:18px;line-height:1.9;margin:0}
+.cnt{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.cnt div{background:#fff;border-radius:14px;padding:8px 0;width:70px;font-size:22px;font-weight:900}
+.cnt small{display:block;font-size:12px;font-weight:500;opacity:.8}
+.cake{position:relative;width:230px;height:190px;margin:18px auto 6px}
+.ly{position:absolute;border-radius:12px}
+.a1{bottom:0;left:0;right:0;height:72px;background:#f7a8c4}
+.a2{bottom:72px;left:28px;right:28px;height:54px;background:#fcc9dc}
+.dr{position:absolute;bottom:116px;left:28px;right:28px;height:14px;background:#fff;border-radius:12px 12px 36px 36px}
+.cs{position:absolute;bottom:128px;left:0;right:0;display:flex;justify-content:center;gap:20px}
+.c{width:11px;height:42px;border-radius:3px;position:relative;cursor:pointer;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#f6a3c0 6px,#f6a3c0 12px)}
+.c::before{content:"";position:absolute;top:-30px;left:-14px;right:-14px;bottom:-4px}
+.f{position:absolute;top:-22px;left:50%;width:13px;height:20px;margin-left:-6px;background:radial-gradient(circle at 50% 70%,#fff6a8,#ffb300 60%,#ff6a00);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fk .5s infinite alternate}
+@keyframes fk{to{transform:scale(1.12) rotate(5deg);opacity:.85}}
+.c.off .f{display:none}
+.wish{background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:17px;line-height:1.8;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#more{background:#8fa8f0;color:#fff;width:100%;margin-top:6px;box-shadow:0 8px 18px rgba(143,168,240,.4)}
+.num{font-size:13px;opacity:.7;margin-bottom:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="bg"></div>
+
+<div class="screen" id="s1">
+  <div class="card">
+    <p class="big">💖🥹</p>
+    <h1>بتحبيني؟</h1>
+    <div class="btns">
+      <span class="bub hide" id="bub"></span>
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen hide" id="s2">
+  <div class="card">
+    <h2>🧡 Manar</h2>
+    <p class="msg">Happy Birthday, Manar! 🎂<br>من أول يوم اتكلمنا فيه وإنتي جيبتي معاكي دفا وضحك وحاجات حلوة في حياتي. كل لحظة معاكي بتبقى مميزة، وأنا ممتن إنك في حياتي. كل سنة وإنتي طيبة، وربنا يخلي قلبك الجميل ده دايمًا مبسوط 💗</p>
+  </div>
+  <div class="card hide" id="cntCard">
+    <h2>⏳ بقالنا سوا من أول مرة اتكلمنا</h2>
+    <div class="cnt"><div id="d">0<small>يوم</small></div><div id="h">0<small>ساعة</small></div><div id="m">0<small>دقيقة</small></div><div id="s">0<small>ثانية</small></div></div>
+  </div>
+  <div class="card">
+    <h2 id="hint">دوسي على كل شمعة عشان تطفيها وتشوفي أمنيتها 🕯️</h2>
+    <div class="cake"><div class="cs" id="cs"></div><div class="dr"></div><div class="ly a2"></div><div class="ly a1"></div></div>
+    <div id="wishes"></div>
+  </div>
+  <div class="card hide" id="mc">
+    <button id="more">💌 افتحي رسالة تانية</button>
+    <div id="msgs"></div>
+  </div>
+</div>
+
+<script>
+/* ===== إعدادات تقدر تعدلها ===== */
+var START_DATE = null; // مثال: "2026-05-27T18:00:00" تاريخ أول مرة اتكلمتوا فيها. لو null العدّاد مش بيظهر.
+var NO_TEXTS = ["ليه 🥺","طب وحشتك؟","فكري تاني 😌","أنا عارف إنك بتحبيني 😏","خلاص بقى 🥹","الزرار التاني أحلى 💗"];
+var WISHES = [
+ "أولى أمنية: ربنا يديم ضحكتك الحلوة وما يخلي حاجة تزعلك ✨",
+ "تانية أمنية: كل حلم في دماغك يتحقق وإنتي مبسوطة بيه 🌟",
+ "تالتة أمنية: إننا نفضل أصحاب وقريبين من بعض دايمًا 🤍",
+ "رابعة أمنية: صحتك وراحة بالك تبقى أحسن ما تكون 🌸",
+ "خامسة أمنية: السنة دي تبقى أحلى سنة في عمرك 🎉"
+];
+var MSGS = [
+ "أول حاجة: طريقتك وكلامك اللي دايمًا بيطمني، وبيخلي يومي أخف 🧡",
+ "تاني حاجة: ضحكتك بتغيّر مودي في ثانية، حتى لو اليوم كان تقيل 😊",
+ "تالت حاجة: إنتي إنسانة طيبة جدًا وقلبك كبير، ودي حاجة نادرة 💗",
+ "رابع حاجة: بتفتكري التفاصيل الصغيرة، وده بيخليكي مميزة عن أي حد 🌷",
+ "خامس حاجة: أنا محظوظ إنك في حياتي ومش هبطل أقولها 🫶",
+ "آخر حاجة: كل سنة وإنتي أجمل وأقرب وأحلى صاحبة. بحبك ❤️🎂"
+];
+/* ================================ */
+var bg=document.getElementById('bg'),em=['🎂','💗','🤍','🌸','✨','🎈'];
+for(var k=0;k<16;k++){var e=document.createElement('span');e.className='fl';e.textContent=em[k%6];e.style.left=(Math.random()*94)+'%';e.style.animationDelay=(Math.random()*9)+'s';e.style.animationDuration=(7+Math.random()*6)+'s';bg.appendChild(e);}
+
+var yes=document.getElementById('yes'),no=document.getElementById('no'),bub=document.getElementById('bub'),n=0;
+no.onclick=function(){
+  bub.textContent=NO_TEXTS[n%NO_TEXTS.length];bub.classList.remove('hide');
+  n++;yes.style.transform='scale('+Math.min(1+n*.12,1.8)+')';
+  no.style.transform='translate('+((n%2?1:-1)*14)+'px,0) scale('+Math.max(1-n*.06,.6)+')';
+};
+yes.onclick=function(){
+  document.getElementById('s1').classList.add('hide');
+  document.getElementById('s2').classList.remove('hide');
+  scrollTo(0,0);boom();startCnt();
+};
+function startCnt(){
+  if(!START_DATE)return;
+  document.getElementById('cntCard').classList.remove('hide');
+  var t0=new Date(START_DATE).getTime();
+  function u(){var s=Math.max(0,Math.floor((Date.now()-t0)/1000));
+    function set(id,v,l){document.getElementById(id).innerHTML=v+'<small>'+l+'</small>'}
+    set('d',Math.floor(s/86400),'يوم');set('h',Math.floor(s%86400/3600),'ساعة');set('m',Math.floor(s%3600/60),'دقيقة');set('s',s%60,'ثانية');}
+  u();setInterval(u,1000);
+}
+var cs=document.getElementById('cs'),out=0,wishes=document.getElementById('wishes');
+WISHES.forEach(function(w,i){
+  var c=document.createElement('div');c.className='c';c.innerHTML='<div class="f"></div>';
+  c.onclick=function(){
+    if(c.classList.contains('off'))return;
+    c.classList.add('off');out++;
+    var d=document.createElement('div');d.className='wish';d.textContent=w;wishes.appendChild(d);
+    if(out===WISHES.length){document.getElementById('hint').textContent='كل سنة وإنتي طيبة يا منار 🎉';boom();document.getElementById('mc').classList.remove('hide');}
+  };cs.appendChild(c);
+});
+var i=0,msgs=document.getElementById('msgs'),more=document.getElementById('more');
+more.onclick=function(){
+  if(i>=MSGS.length){boom();return;}
+  var d=document.createElement('div');d.className='wish';
+  d.innerHTML='<div class="num">'+(i+1)+' / '+MSGS.length+'</div>';
+  d.appendChild(document.createTextNode(MSGS[i++]));msgs.appendChild(d);
+  d.scrollIntoView({behavior:'smooth',block:'center'});
+  if(i>=MSGS.length)more.textContent='🎉 كل سنة وإنتي طيبة';
+};
+var cv=document.getElementById('cv'),x=cv.getContext('2d'),ps=[],run=false;
+function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener('resize',sz);
+function boom(){
+  var cols=['#f06a98','#ffd86b','#8fa8f0','#b69cff','#ffffff','#ff9ec0'];
+  for(var q=0;q<160;q++)ps.push({x:cv.width/2,y:cv.height*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-2,r:Math.random()*6+3,c:cols[q%6],a:1});
+  if(!run){run=true;tk();}
+}
+function tk(){
+  x.clearRect(0,0,cv.width,cv.height);
+  ps=ps.filter(function(p){return p.a>0&&p.y<cv.height+20});
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.006;x.globalAlpha=Math.max(p.a,0);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});
+  if(ps.length)requestAnimationFrame(tk);else run=false;
+}
+</script>
+</body>
+</html>
